@@ -1,0 +1,11 @@
+# This is Git's per-user configuration file.
+[user]
+	name = Aditya Wiraha
+	email = squalvj@gmail.com
+
+#	name = aditya wiraha
+#	email = squalvj@gmail.com
+[merge]
+	tool = code
+[credential]
+	helper = store

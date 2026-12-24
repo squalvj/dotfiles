@@ -1,0 +1,7 @@
+window-padding-balance = true
+window-padding-x = 0
+window-padding-y = 0
+window-padding-color = extend
+
+keybind = super+c=copy_to_clipboard
+keybind = super+v=paste_from_clipboard
