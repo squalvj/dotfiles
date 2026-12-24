@@ -80,6 +80,7 @@
     ghostty
     lazygit
     claude-code
+    google-chrome
   ];
 
   # Nerd Fonts
