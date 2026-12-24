@@ -4,6 +4,7 @@
 {
   # Shell
   programs.zsh.enable = true;
+  users.users.squalvj.shell = pkgs.zsh;
 
   # Development applications
   environment.systemPackages = with pkgs; [
@@ -98,6 +99,9 @@
     "nix-command"
     "flakes"
   ];
+  
+  # Compatibility with conventional Linux binaries
+  programs.nix-ld.enable = true;
 }
 
 
