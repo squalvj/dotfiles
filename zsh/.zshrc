@@ -40,3 +40,24 @@ case ":$PATH:" in
 esac
 # pnpm end
 
+# Mount shared macOS directory
+mountvm() {
+  local dest="/mnt/host"
+
+  sudo mkdir -p "$dest"
+
+  if mountpoint -q "$dest"; then
+    echo "Already mounted at $dest"
+    return 0
+  fi
+
+  sudo mount -t 9p \
+    -o trans=virtio,version=9p2000.L,ro \
+    share "$dest" &&
+    echo "Mounted at $dest"
+}
+
+# Unmount shared macOS directory
+unmountvm() {
+  sudo umount /mnt/host
+}
