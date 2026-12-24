@@ -56,6 +56,8 @@
 
     # App
     ghostty
+    lazygit
+    claude-code
   ];
 
   # Docker Engine running directly on Linux
@@ -90,6 +92,13 @@
 
   # Clipboard things
   services.spice-vdagentd.enable = true;
+  
+  # Flake configuration
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 }
+
 
 
