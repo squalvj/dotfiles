@@ -32,6 +32,21 @@ unmountvm() {
   sudo umount /mnt/host
 }
 
+# Copy dotfiles from the Mac to the VM
+dotfilessync() {
+  local src="/mnt/host/dotfiles"
+  local dest="$HOME/dotfiles"
+
+  if [[ ! -d "$src" ]]; then
+    echo "Not found: $src (try mountvm first)"
+    return 1
+  fi
+
+  mkdir -p "$dest" &&
+    cp -rf "$src/." "$dest/" &&
+    echo "Synced $src to $dest"
+}
+
 # Deploy NixOS configuration
 nixsync() {
   local src="$HOME/dotfiles/nixos"
@@ -39,6 +54,12 @@ nixsync() {
 
   sudo install -m 644 "$src/development.nix" "$dest/development.nix" &&
   sudo install -m 644 "$src/flake.nix" "$dest/flake.nix"
+}
+
+# Copy the NixOS config and apply it
+nixswitch() {
+  nixsync &&
+    sudo nixos-rebuild switch --flake /etc/nixos#nixos
 }
 
 # Starship
