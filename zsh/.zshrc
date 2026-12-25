@@ -37,13 +37,14 @@ dotfilessync() {
   local src="/mnt/host/dotfiles"
   local dest="$HOME/dotfiles"
 
-  if [[ ! -d "$src" ]]; then
+  if ! sudo test -d "$src"; then
     echo "Not found: $src (try mountvm first)"
     return 1
   fi
 
   mkdir -p "$dest" &&
-    cp -rf "$src/." "$dest/" &&
+    sudo cp -rf "$src/." "$dest/" &&
+    sudo chown -R "$(id -u):$(id -g)" "$dest" &&
     echo "Synced $src to $dest"
 }
 
