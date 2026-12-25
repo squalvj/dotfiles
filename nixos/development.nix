@@ -105,6 +105,25 @@
     };
   };
 
+  # Cleanup docker every week
+  systemd.user.services.docker-prune = {
+    description = "Clean unused Docker data";
+    after = [ "docker.service" ];
+    environment.DOCKER_HOST = "unix://%t/docker.sock";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      ${pkgs.docker}/bin/docker system prune -af --filter "until=168h"
+      '';
+  };
+
+  systemd.user.timers.docker-prune = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "weekly";
+      Persistent = true;
+    };
+  };
+
   # OpenSSH server
   services.openssh.enable = true;
 
