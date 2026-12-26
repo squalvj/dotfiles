@@ -1,7 +1,41 @@
+keybind = super+c=copy_to_clipboard
+keybind = super+v=paste_from_clipboard
+
+# ── Window ───────────────────────────────
+
+maximize = true
+fullscreen = false
+
+window-padding-x = 8
+window-padding-y = 6
 window-padding-balance = true
-window-padding-x = 0
-window-padding-y = 0
 window-padding-color = extend
+
+# ── Typography ───────────────────────────
+
+font-size = 15
+adjust-cell-height = 8%
+
+# ── Appearance ───────────────────────────
+
+background-opacity = 1
+cursor-style-blink = false
+mouse-hide-while-typing = true
+unfocused-split-opacity = 0.85
+
+# ── macOS ────────────────────────────────
+
+macos-titlebar-style = tabs
+macos-option-as-alt = left
+
+# ── Clipboard ────────────────────────────
 
 keybind = super+c=copy_to_clipboard
 keybind = super+v=paste_from_clipboard
+
+# ── Split navigation ─────────────────────
+
+keybind = super+shift+h=goto_split:left
+keybind = super+shift+j=goto_split:down
+keybind = super+shift+k=goto_split:up
+keybind = super+shift+l=goto_split:right
