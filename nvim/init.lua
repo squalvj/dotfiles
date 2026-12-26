@@ -73,25 +73,11 @@ vim.keymap.set('n', '<leader>bb', '<cmd>BufferLinePick<cr>')
 -- Close current buffer
 vim.keymap.set('n', '<leader>bd', '<cmd>bdelete<cr>')
 
--- LSP configs
--- vim.api.nvim_create_autocmd('LspAttach', {
---   callback = function(args)
---     vim.api.nvim_create_autocmd('BufWritePre', {
---       buffer = args.buf,
---       callback = function()
---         vim.lsp.buf.format({ async = false, bufnr = args.buf })
---       end,
---     })
---   end,
--- })
-
--- LSP Rust related
--- vim.api.nvim_create_autocmd('FileType', {
---   pattern = 'rust',
---   callback = function()
---     vim.lsp.enable('rust-analyzer')
---   end,
--- })
+-- Marksman (Mason's prebuilt .NET binary) can't find libicu on NixOS.
+-- It doesn't need ICU, so run .NET in invariant globalization mode.
+vim.lsp.config('marksman', {
+  cmd_env = { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = '1' },
+})
 
 -- Flutter related
 require("flutter-tools").setup {
